@@ -61,8 +61,13 @@ if ($LASTEXITCODE -ne 0) { throw "git push fehlgeschlagen." }
 
 # 4. Create or update GitHub Release with JAR asset
 Write-Host "[4/4] Erstelle GitHub-Release $tag mit Asset..."
-& $ghExe release view $tag *> $null
-if ($LASTEXITCODE -eq 0) {
+$prevEap = $ErrorActionPreference
+$ErrorActionPreference = "Continue"
+& $ghExe release view $tag 1>$null 2>$null
+$releaseExists = ($LASTEXITCODE -eq 0)
+$ErrorActionPreference = $prevEap
+
+if ($releaseExists) {
     & $ghExe release upload $tag $jarPath --clobber
     if ($LASTEXITCODE -ne 0) { throw "Asset-Upload fehlgeschlagen." }
 } else {
