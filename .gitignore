@@ -1,0 +1,15 @@
+node_modules/
+.wrangler/
+dist/
+mod/.gradle/
+mod/build/
+mod/run/
+.idea/
+*.iml
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+.dev.vars
+*.local

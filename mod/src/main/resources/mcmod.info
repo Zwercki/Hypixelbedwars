@@ -1,0 +1,16 @@
+[
+  {
+    "modid": "squadsync",
+    "name": "SquadSync",
+    "description": "Real-time Hypixel Bedwars squad synchronization mod",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
+    "url": "",
+    "updateUrl": "",
+    "authorList": ["SquadSync"],
+    "credits": "",
+    "logoFile": "",
+    "screenshots": [],
+    "dependencies": []
+  }
+]
